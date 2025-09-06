@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çarpanlar – Çubuk Kesme Etkileşimli</title>
+<style>
+:root{
+  --ink:#111827; --muted:#6b7280; --bg:#f7fbff; --card:#ffffff; --rose:#f43f5e; --amber:#f59e0b; --emer:#10b981; --sky:#0ea5e9; --vio:#8b5cf6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#eef7ff,#f7fff9)}
+.wrap{max-width:1100px;margin:20px auto;padding:16px}
+.hero{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--card);border-radius:20px;padding:18px 22px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.hero h1{margin:0;font-size:clamp(22px,3.8vw,34px)}
+.small{font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.card h3{margin:.2rem 0 .6rem}
+.inputrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.inputrow input{width:100px;padding:8px 10px;border-radius:12px;border:2px solid #e5e7eb;font-weight:700}
+.inputrow .btn{padding:9px 12px}
+.btn{border:0;background:var(--sky);color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(14,165,233,.25);transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.alt{background:var(--emer)}
+.btn.warn{background:var(--rose)}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.opt{padding:12px;border-radius:12px;border:2px dashed #dbeafe;background:#f0f9ff;text-align:center;font-weight:800;cursor:pointer}
+.opt.correct{border-color:#34d399;background:#ecfdf5}
+.opt.wrong{border-color:#fca5a5;background:#fef2f2}
+.bar{width:100%;height:24px;border-radius:10px;background:repeating-linear-gradient(90deg,#e5e7eb 0 12px,#fff 12px 24px);border:2px solid #cbd5e1;margin-top:8px}
+.svgwrap{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:700;font-size:12px}
+.pill{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:800}
+.pill.ok{background:#ecfdf5;color:#065f46}
+.pill.err{background:#fef2f2;color:#7f1d1d}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.footer{margin-top:8px;color:var(--muted);font-size:14px}
+.kids{display:flex;gap:6px;flex-wrap:wrap}
+.kid{padding:6px 10px;border-radius:999px;color:#fff;font-weight:800}
+.k-ebr{background:var(--vio)}
+.k-emr{background:var(--amber)}
+.k-ebu{background:var(--rose)}
+.center{display:flex;justify-content:center;align-items:center}
+.bigq{margin-top:14px}
+.toast{position:fixed;inset:auto 16px 16px auto;background:#111827;color:#fff;padding:10px 14px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.25s;font-weight:700}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>ÇARPANLAR – Çubukları Eşit Parçalara Ayır</h1>
+      <div class="small">Her çocuk çubuğunu **eşit uzunlukta** ve **doğal sayı** santimetrelerden oluşan parçalara ayıracak. Seçeneklerden doğru parça uzunluklarını seç, görsel çubuklara yansısın.</div>
+      <div class="kids">
+        <span class="kid k-ebr">Ebrar</span>
+        <span class="kid k-emr">Emir</span>
+        <span class="kid k-ebu">Ebru</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="small">Varsayılan uzunluklar: 28–35–60 cm. İstersen güncelle.</div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- Ebrar -->
+    <div class="card" data-name="Ebrar" data-color="#8b5cf6">
+      <h3>Ebrar’ın Çubuğu</h3>
+      <div class="inputrow">
+        <label>Uzunluk (cm):</label>
+        <input type="number" min="1" value="28" class="len">
+        <button class="btn alt gen">Seçenekleri Oluştur</button>
+        <span class="tag" data-dcount>Çarpan sayısı: –</span>
+      </div>
+      <div class="options"></div>
+      <div class="svgwrap"></div>
+      <div class="footer">Doğru parça uzunluklarına tıkladıkça altta küçük dikdörtgenler oluşur. Her karo **eş parçaları** temsil eder.</div>
+    </div>
+
+    <!-- Emir -->
+    <div class="card" data-name="Emir" data-color="#f59e0b">
+      <h3>Emir’in Çubuğu</h3>
+      <div class="inputrow">
+        <label>Uzunluk (cm):</label>
+        <input type="number" min="1" value="35" class="len">
+        <button class="btn alt gen">Seçenekleri Oluştur</button>
+        <span class="tag" data-dcount>Çarpan sayısı: –</span>
+      </div>
+      <div class="options"></div>
+      <div class="svgwrap"></div>
+      <div class="footer">Örnek: 35 cm → 1, 5, 7, 35. (Parça uzunluğu 5 seçilirse 7 eş parça oluşur.)</div>
+    </div>
+
+    <!-- Ebru -->
+    <div class="card" data-name="Ebru" data-color="#f43f5e">
+      <h3>Ebru’nun Çubuğu</h3>
+      <div class="inputrow">
+        <label>Uzunluk (cm):</label>
+        <input type="number" min="1" value="60" class="len">
+        <button class="btn alt gen">Seçenekleri Oluştur</button>
+        <span class="tag" data-dcount>Çarpan sayısı: –</span>
+      </div>
+      <div class="options"></div>
+      <div class="svgwrap"></div>
+      <div class="footer">60 cm çok çarpanlıdır; farklı seçimlerle **çok** sayıda eş parça yapılabilir.</div>
+    </div>
+  </div>
+
+  <div class="card bigq">
+    <h3>Karşılaştırma Soruları (c – d)</h3>
+    <div class="row">
+      <div>
+        <div class="small">c) Hangi çocuğun elde edebileceği **farklı uzunluktaki parça** sayısı <u>en az</u> olur?</div>
+        <div class="small">d) Hangi çocuğun elde edebileceği **farklı uzunluktaki parça** sayısı <u>en fazla</u> olur?</div>
+      </div>
+      <button class="btn" id="compare">Çarpan Sayılarını Karşılaştır</button>
+    </div>
+    <div id="compareOut" class="footer">Önce her kartta “Seçenekleri Oluştur”a basın; sonra karşılaştırın.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast">—</div>
+
+<script>
+// ===== Sesli geribildirim (WebAudio) =====
+function beep(freq=880, time=0.11, type='sine'){
+  const ctx = beep._ctx || (beep._ctx = new (window.AudioContext||window.webkitAudioContext)());
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type=type; o.frequency.value=freq; o.connect(g); g.connect(ctx.destination);
+  g.gain.setValueAtTime(0.001, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+time);
+  o.start(); o.stop(ctx.currentTime+time);
+}
+
+const $ = (s, el=document)=> el.querySelector(s);
+const $$ = (s, el=document)=> [...el.querySelectorAll(s)];
+const toast = $('#toast');
+function showToast(msg, good=true){
+  toast.textContent = msg; toast.style.background = good? '#065f46':'#7f1d1d';
+  toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'), 900);
+}
+
+function divisors(n){
+  const d=[]; for(let i=1;i*i<=n;i++){ if(n%i===0){ d.push(i); if(i*i!==n) d.push(n/i); } } return d.sort((a,b)=>a-b);
+}
+
+function randomWrongs(n, count, forbid=new Set()){
+  const wr=[]; let tries=0; while(wr.length<count && tries<500){ tries++;
+    const x = 1 + Math.floor(Math.random()*Math.max(20,n));
+    if(n%x!==0 && !forbid.has(x)) wr.push(x);
+  } return wr.slice(0,count);
+}
+
+function renderCard(card){
+  const name = card.dataset.name; const color = card.dataset.color;
+  const len = parseInt($('.len', card).value,10);
+  if(!len||len<1){ showToast(`${name}: Geçerli uzunluk giriniz.`, false); return; }
+  const d = divisors(len);
+  $('[data-dcount]', card).textContent = `Çarpan sayısı: ${d.length}`;
+
+  const opts = $('.options', card); opts.innerHTML='';
+  const correctSet = new Set(d.map(x=>''+x));
+  const wrongs = randomWrongs(len, Math.max(6-d.length, 2), correctSet);
+  const pool = [...d.map(x=>({val:x, ok:true})), ...wrongs.map(x=>({val:x, ok:false}))]
+                 .sort(()=>Math.random()-0.5).slice(0, Math.max(4, Math.min(6, d.length+wrongs.length)));
+
+  // çizim alanını sıfırla
+  const svgwrap = $('.svgwrap', card); svgwrap.innerHTML='';
+
+  pool.forEach(o=>{
+    const b = document.createElement('button'); b.className='opt'; b.textContent = `${o.val} cm`;
+    b.addEventListener('click',()=>{
+      if(o.ok){ b.classList.add('correct'); showToast(`${name}: ✅ Doğru – ${o.val} cm parçalar`, true); beep(900,.12,'triangle');
+        addTile(svgwrap, len, o.val, color); b.disabled=true;
+      } else { b.classList.add('wrong'); showToast(`${name}: ❌ ${o.val} cm uzunluk, ${len} cm'i eşit bölemez`, false); beep(200,.12,'sawtooth'); b.disabled=true; }
+    });
+    opts.appendChild(b);
+  });
+}
+
+function addTile(container, total, piece, color){
+  // parça sayısı
+  const k = Math.round(total / piece);
+  const scale = 120 / Math.max(k, 4); // en az görünürlük
+  const width = Math.max(24, k*scale);
+  const height = 26;
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('width', width+2);
+  svg.setAttribute('height', height+30);
+  svg.style.border = '1px solid #e5e7eb'; svg.style.borderRadius='10px'; svg.style.background='#fff'; svg.style.padding='4px';
+
+  // parça bantları
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  const partW = width / k;
+  for(let i=0;i<k;i++){
+    const r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x', 1 + i*partW); r.setAttribute('y', 1);
+    r.setAttribute('width', Math.max(1, partW-1)); r.setAttribute('height', height-2);
+    r.setAttribute('fill', color + '20'); r.setAttribute('stroke', color); r.setAttribute('stroke-width','1');
+    g.appendChild(r);
+  }
+  svg.appendChild(g);
+
+  // etiket
+  const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+  label.setAttribute('x', 6); label.setAttribute('y', height+14);
+  label.setAttribute('fill', '#374151'); label.setAttribute('font-size','12'); label.setAttribute('font-weight','700');
+  label.textContent = `${piece} cm × ${k} = ${total} cm`;
+  svg.appendChild(label);
+
+  // çevre bilgisi minik
+  const per = 2*(width + height); // görsel çevre, pedagojik amaçlı değil, süs
+  const t2 = document.createElementNS('http://www.w3.org/2000/svg','text');
+  t2.setAttribute('x', 6); t2.setAttribute('y', height+26);
+  t2.setAttribute('fill', '#6b7280'); t2.setAttribute('font-size','10');
+  t2.textContent = `Parça sayısı: ${k}`;
+  svg.appendChild(t2);
+
+  container.appendChild(svg);
+}
+
+// olaylar
+$$('.card').forEach(card=>{
+  $('.gen', card).addEventListener('click', ()=> renderCard(card));
+});
+
+$('#compare').addEventListener('click',()=>{
+  const cards = $$('.card');
+  const info = cards.map(c=>({
+    name: c.dataset.name,
+    len: parseInt($('.len', c).value,10),
+    dcount: divisors(parseInt($('.len', c).value,10)).length
+  }));
+  if(info.some(x=>!x.len)){ showToast('Önce tüm uzunlukları girin.', false); return; }
+  const min = Math.min(...info.map(x=>x.dcount));
+  const max = Math.max(...info.map(x=>x.dcount));
+  const minNames = info.filter(x=>x.dcount===min).map(x=>x.name).join(', ');
+  const maxNames = info.filter(x=>x.dcount===max).map(x=>x.name).join(', ');
+  $('#compareOut').innerHTML = `Çarpan sayıları → ${info.map(x=>`<b>${x.name}</b>: ${x.dcount}`).join(' • ')}<br>c) En az: <b>${minNames}</b> • d) En fazla: <b>${maxNames}</b>`;
+  showToast('Karşılaştırma tamamlandı.');
+});
+
+// ilk render (varsayılan değerlerle)
+$$('.card').forEach(renderCard);
+</script>
+</body>
+</html>
